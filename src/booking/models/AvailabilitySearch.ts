@@ -1,3 +1,5 @@
+import type { CarCategoryKey } from "../../types/Car";
+
 export interface AvailabilitySearch {
   pickupLocationId: string;
   dropoffLocationId: string;
@@ -6,4 +8,5 @@ export interface AvailabilitySearch {
   dropoffDateTime: string;
 
   driverAge?: number;
+  categoryKey?: CarCategoryKey;
 }

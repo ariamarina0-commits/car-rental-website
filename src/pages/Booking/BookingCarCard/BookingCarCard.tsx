@@ -56,8 +56,8 @@ function BookingCarCard({
 
           <div className={styles.price}>
             <span>
-              {pricing.rentalDays}{" "}
-              {pricing.rentalDays === 1 ? "day" : "days"}
+              Total for {pricing.rentalDays}{" "}
+                {pricing.rentalDays === 1 ? "day" : "days"}
             </span>
 
             <strong>

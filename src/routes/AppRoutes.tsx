@@ -12,6 +12,9 @@ import NotFound from "../pages/NotFound";
 import CarDetails from "../pages/CarDetails";
 import Privacy from "../pages/Privacy";
 import BookingDetails from "../pages/Booking/BookingDetails";
+import DriverDetails from "../pages/Booking/DriverDetails";
+import BookingReview from "../pages/Booking/BookingReview";
+
 
 function AppRoutes() {
   return (
@@ -27,6 +30,8 @@ function AppRoutes() {
         <Route path="/fleet/:id" element={<CarDetails/>}/>
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/booking/details" element={<BookingDetails />} />
+        <Route path="/booking/driver" element={<DriverDetails />} />
+        <Route path="/booking/review" element={<BookingReview />} />
       </Route>
     </Routes>
   );

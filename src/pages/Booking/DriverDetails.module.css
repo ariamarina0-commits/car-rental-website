@@ -1,0 +1,196 @@
+
+.page {
+  padding-block: var(--spacing-2xl);
+}
+
+.header {
+  max-width: 650px;
+  margin-bottom: var(--spacing-xl);
+}
+
+.eyebrow {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-primary-600);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary-900);
+}
+
+.header > p:last-child {
+  color: var(--color-text-muted);
+}
+
+/* Layout */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+/* Form */
+
+.formCard,
+.summary {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.formCard {
+  padding: var(--spacing-xl);
+}
+
+.formCard h2 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-primary-900);
+}
+
+.formDescription {
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.field label {
+  color: var(--color-primary-900);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-primary-900);
+
+  font: inherit;
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.field input:focus {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+  border-color: var(--color-primary-500);
+}
+
+/* Booking summary */
+
+.summary {
+  position: sticky;
+  top: 110px;
+  padding: var(--spacing-xl);
+}
+
+.summary h2 {
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-primary-900);
+}
+
+.vehicleName {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-primary-900);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.priceRow strong {
+  color: var(--color-primary-900);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  font-weight: 800;
+}
+
+.total strong {
+  color: var(--color-primary-700);
+  font-size: 1.65rem;
+}
+
+/* Actions */
+
+.backButton {
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--spacing-xl);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: transparent;
+  color: var(--color-primary-900);
+
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.backButton:hover {
+  background: var(--color-surface-soft);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 650px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formCard,
+  .summary {
+    padding: var(--spacing-lg);
+  }
+}

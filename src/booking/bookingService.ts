@@ -1,6 +1,7 @@
-import { BookingService } from "./services/BookingService";
-import { MockBookingProvider } from "./providers/mock/MockBookingProvider";
 
-const bookingProvider = new MockBookingProvider();
+import { BookingService } from "./services/BookingService";
+import { HybridBookingProvider } from "./providers/HybridBookingProvider";
+
+const bookingProvider = new HybridBookingProvider();
 
 export const bookingService = new BookingService(bookingProvider);

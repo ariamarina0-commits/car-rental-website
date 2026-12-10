@@ -1,3 +1,4 @@
+
 import type { Car } from "../types/Car";
 
 import toyotaAygoImage from "../assets/cars/aygo.png";
@@ -9,6 +10,7 @@ export const cars: Car[] = [
     id: 1,
     name: "Toyota Aygo",
     category: "Economy",
+    categoryKey: "economy",
     transmission: "Manual",
     passengers: 4,
     luggage: 2,
@@ -22,6 +24,7 @@ export const cars: Car[] = [
     id: 2,
     name: "Volkswagen Polo",
     category: "Compact",
+    categoryKey: "compact",
     transmission: "Manual",
     passengers: 5,
     luggage: 2,
@@ -35,6 +38,7 @@ export const cars: Car[] = [
     id: 3,
     name: "Peugeot 2008",
     category: "SUV",
+    categoryKey: "suv",
     transmission: "Automatic",
     passengers: 5,
     luggage: 3,

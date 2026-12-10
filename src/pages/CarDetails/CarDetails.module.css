@@ -235,3 +235,10 @@
     align-items: center;
   }
 }
+
+.orSimilar {
+  font-size: 0.65em;
+  font-weight: 400;
+  opacity: 0.75;
+  white-space: nowrap;
+}

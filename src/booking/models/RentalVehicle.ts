@@ -1,8 +1,15 @@
+
+import type {
+  CarCategory,
+  CarCategoryKey,
+} from "../../types/Car";
+
 export interface RentalVehicle {
   id: string;
 
   name: string;
-  category: string;
+  category: CarCategory;
+  categoryKey: CarCategoryKey;
 
   transmission: "manual" | "automatic";
 

@@ -1,3 +1,4 @@
+
 import {
   BriefcaseBusiness,
   CarFront,
@@ -46,7 +47,12 @@ function CarCard({ car }: CarCardProps) {
               {car.transmission}
             </p>
 
-            <h3>{car.name}</h3>
+            <h3>
+              {car.name}{" "}
+              <span className={styles.orSimilar}>
+                (or similar)
+              </span>
+            </h3>
           </div>
 
           <div className={styles.price}>

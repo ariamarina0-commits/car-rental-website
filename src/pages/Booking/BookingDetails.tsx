@@ -13,6 +13,8 @@ import type { AvailabilitySearch } from "../../booking/models/AvailabilitySearch
 import type { Extra } from "../../booking/models/Extra";
 import type { VehicleOffer } from "../../booking/models/VehicleOffer";
 
+import type { Location } from "../../booking/models/Location";
+
 import styles from "./BookingDetails.module.css";
 
 function BookingDetails() {
@@ -20,7 +22,21 @@ function BookingDetails() {
   const navigate = useNavigate();
 
   const [extras, setExtras] = useState<Extra[]>([]);
-  const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>([]);
+  
+  const [selectedExtraIds, setSelectedExtraIds] = useState<string[]>(
+    () => {
+      const savedIds = location.state?.selectedExtraIds;
+
+      return Array.isArray(savedIds)
+        ? savedIds.filter(
+            (id): id is string => typeof id === "string"
+          )
+        : [];
+      }
+    );
+
+  
+  const [locations, setLocations] = useState<Location[]>([]);
 
   const search = location.state?.search as AvailabilitySearch | undefined;
 
@@ -35,6 +51,25 @@ function BookingDetails() {
       .catch((error) => {
         console.error("Failed to load extras:", error);
       });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    bookingService
+      .getLocations()
+      .then((data) => {
+        if (active) {
+          setLocations(data);
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load locations:", error);
+      });
+
+      return () => {
+        active = false;
+      };
   }, []);
 
   if (!search || !selectedOffer) {
@@ -62,15 +97,15 @@ function BookingDetails() {
     }).format(new Date(dateTime));
   }
 
-  function formatLocationName(locationId: string): string {
-    const locationNames: Record<string, string> = {
-      "heraklion-airport": "Heraklion Airport",
-      "heraklion-office": "Heraklion Office",
-      "heraklion-port": "Heraklion Port",
-    };
 
-    return locationNames[locationId] ?? locationId;
+  function formatLocationName(locationId: string): string {
+    return (
+      locations.find(
+        (location) => String(location.id) === String(locationId)
+      )?.name ?? "Location unavailable"
+    );
   }
+
 
   function toggleExtra(extraId: string) {
     setSelectedExtraIds((current) =>
@@ -295,12 +330,25 @@ function BookingDetails() {
             <strong>€{grandTotal}</strong>
           </div>
 
+          
           <button
-            type="button"
-            className={styles.continueButton}
+              type="button"
+              className={styles.continueButton}
+              onClick={() =>
+                navigate("/booking/driver", {
+                  state: {
+                  search,
+                  selectedOffer,
+                  selectedExtras,
+                  grandTotal,
+                  driverInfo: location.state?.driverInfo,
+                },
+              })
+            }
           >
             Continue
           </button>
+
 
           <button
             type="button"

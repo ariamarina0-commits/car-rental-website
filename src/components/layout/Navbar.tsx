@@ -86,13 +86,13 @@ function Navbar() {
             Contact
           </NavLink>
 
-          <NavLink
-            to="/booking"
+          <a
+            href="/#booking"
             className={styles.bookingButton}
             onClick={closeMenu}
           >
             Book now
-          </NavLink>
+          </a>
         </nav>
       </div>
     </header>

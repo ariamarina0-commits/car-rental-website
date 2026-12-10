@@ -1,3 +1,4 @@
+
 import type { BookingProvider } from "../BookingProvider";
 import type { AvailabilitySearch } from "../../models/AvailabilitySearch";
 import type { Location } from "../../models/Location";
@@ -32,6 +33,7 @@ const vehicles: RentalVehicle[] = [
     id: "toyota-aygo",
     name: "Toyota Aygo",
     category: "Economy",
+    categoryKey: "economy",
     transmission: "manual",
     fuelType: "Petrol",
     seats: 4,
@@ -43,6 +45,7 @@ const vehicles: RentalVehicle[] = [
     id: "volkswagen-polo",
     name: "Volkswagen Polo",
     category: "Compact",
+    categoryKey: "compact",
     transmission: "manual",
     fuelType: "Petrol",
     seats: 5,
@@ -54,6 +57,7 @@ const vehicles: RentalVehicle[] = [
     id: "peugeot-2008",
     name: "Peugeot 2008",
     category: "SUV",
+    categoryKey: "suv",
     transmission: "automatic",
     fuelType: "Petrol",
     seats: 5,
@@ -98,7 +102,6 @@ const extras: Extra[] = [
   },
 ];
 
-
 const dailyRates: Record<string, number> = {
   "toyota-aygo": 35,
   "volkswagen-polo": 45,
@@ -128,7 +131,7 @@ export class MockBookingProvider implements BookingProvider {
     return vehicles.find((vehicle) => vehicle.id === id) ?? null;
   }
 
-  async getExtras(): Promise<Extra[]>{
+  async getExtras(): Promise<Extra[]> {
     return extras;
   }
 
@@ -140,7 +143,14 @@ export class MockBookingProvider implements BookingProvider {
       search.dropoffDateTime
     );
 
-    return vehicles.map((vehicle) => {
+    const filteredVehicles = search.categoryKey
+      ? vehicles.filter(
+          (vehicle) =>
+            vehicle.categoryKey === search.categoryKey
+        )
+      : vehicles;
+
+    return filteredVehicles.map((vehicle) => {
       const basePrice = dailyRates[vehicle.id] ?? 0;
 
       return {

@@ -1,3 +1,6 @@
+
+import type { FormEvent } from "react";
+
 import {
   Clock3,
   Mail,
@@ -7,7 +10,44 @@ import {
 
 import styles from "./Contact.module.css";
 
+// TODO: Replace with the client's real email before launch.
+// This address is only a placeholder for testing.
+const CONTACT_EMAIL = "contact@example.com";
+
 function Contact() {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name || !email || !message) {
+      return;
+    }
+
+    const subject = `Contact request from ${name}`;
+
+    const body = [
+      `Full name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "Not provided"}`,
+      "",
+      "Message:",
+      message,
+    ].join("\n");
+
+    const mailtoUrl =
+      `mailto:${CONTACT_EMAIL}` +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+  }
+
   return (
     <section className={styles.page}>
       <div className="container">
@@ -73,7 +113,10 @@ function Contact() {
             </div>
           </div>
 
-          <form className={styles.form}>
+          <form
+            className={styles.form}
+            onSubmit={handleSubmit}
+          >
             <div className={styles.formHeader}>
               <span>Send a message</span>
               <h2>How can we help?</h2>
@@ -87,6 +130,8 @@ function Contact() {
                   name="name"
                   type="text"
                   placeholder="Your name"
+                  autoComplete="name"
+                  required
                 />
               </div>
 
@@ -97,6 +142,8 @@ function Contact() {
                   name="email"
                   type="email"
                   placeholder="you@example.com"
+                  autoComplete="email"
+                  required
                 />
               </div>
             </div>
@@ -108,6 +155,7 @@ function Contact() {
                 name="phone"
                 type="tel"
                 placeholder="+30 ..."
+                autoComplete="tel"
               />
             </div>
 
@@ -118,6 +166,7 @@ function Contact() {
                 name="message"
                 rows={6}
                 placeholder="Tell us how we can help..."
+                required
               />
             </div>
 
@@ -125,7 +174,7 @@ function Contact() {
               type="submit"
               className={styles.submitButton}
             >
-              Send message
+              Open email app
             </button>
           </form>
         </div>
